@@ -1,2 +1,2 @@
-export const API=process.env.NEXT_PUBLIC_API_URL??"http://localhost:8000";
+export const API=process.env.NEXT_PUBLIC_API_URL??"";
 export async function api<T>(path:string,init:RequestInit={}):Promise<T>{const token=typeof window!=="undefined"?localStorage.getItem("token"):null;const res=await fetch(`${API}${path}`,{...init,headers:{"Content-Type":"application/json",...(token?{Authorization:`Bearer ${token}`}:{}) ,...init.headers}});if(!res.ok)throw new Error((await res.json()).detail??"Σφάλμα υπηρεσίας");return res.json()}
