@@ -1,1 +1,1 @@
-import {Shell} from "@/components/shell";export default function P(){return <Shell><h1 className="text-3xl font-bold">Μαθήματα</h1><p className="mt-3 text-slate-500">Διαχείριση εγγραφών και μαθημάτων.</p></Shell>}
+"use client";import {Shell} from "@/components/shell";import {useI18n} from "@/lib/i18n";export default function P(){const {locale}=useI18n();return <Shell><h1 className="text-3xl font-bold">{locale==="el"?"Μαθήματα":"Courses"}</h1><p className="mt-3 text-slate-500">{locale==="el"?"Διαχείριση εγγραφών και μαθημάτων.":"Manage courses and enrollments."}</p></Shell>}
