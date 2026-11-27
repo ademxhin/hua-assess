@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {readDemoToken} from "@/lib/demo-auth";import {demoGrades} from "@/lib/demo-grades";
+export function GET(request:Request){const user=readDemoToken(request);if(!user)return NextResponse.json({detail:"Unauthorized"},{status:401});if(user.role!=="instructor"&&user.role!=="admin")return NextResponse.json({detail:"Forbidden"},{status:403});return NextResponse.json(demoGrades)}
