@@ -4,6 +4,13 @@
 
 Το repository δεν περιλαμβάνει κείμενα ή λύσεις Kurose & Ross. Ο importer κρατά attribution και απαιτεί instructor review πριν από την έγκριση ερωτήσεων.
 
+## Live εφαρμογή
+
+- Production frontend: <https://hua-assess.vercel.app>
+- Vercel project: `ademxhin-projects/hua-assess`
+
+Το frontend αναπτύσσεται αυτόματα στο Vercel από το `main` branch. Για πλήρη λειτουργία authentication και αξιολογήσεων απαιτείται επίσης deployment του FastAPI/PostgreSQL backend και ρύθμιση του `NEXT_PUBLIC_API_URL`.
+
 ## Εκκίνηση
 
 ```bash
@@ -41,4 +48,3 @@ cd apps/web && npm test
 ```
 
 Πλήρης αρχιτεκτονική και περιορισμοί: [`docs/`](docs/). Η πρόοδος καταγράφεται στο [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md).
-
