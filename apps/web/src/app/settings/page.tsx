@@ -1,0 +1,1 @@
+import {Shell} from "@/components/shell";export default function P(){return <Shell><h1 className="text-3xl font-bold">Ρυθμίσεις</h1><p className="mt-3 text-slate-500">Το θέμα αποθηκεύεται τοπικά και ακολουθεί την προτίμησή σας.</p></Shell>}

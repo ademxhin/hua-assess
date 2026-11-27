@@ -1,0 +1,1 @@
+import {Shell} from "@/components/shell";export default function P(){return <Shell><h1 className="text-3xl font-bold">Πρόοδος & Αναλυτικά</h1><p className="mt-3 text-slate-500">Τα aggregations παρέχονται από το dashboard API. Αναλυτικά γραφήματα ανά κεφάλαιο προγραμματίζονται στο επόμενο milestone.</p></Shell>}

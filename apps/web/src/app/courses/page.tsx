@@ -1,0 +1,1 @@
+import {Shell} from "@/components/shell";export default function P(){return <Shell><h1 className="text-3xl font-bold">Μαθήματα</h1><p className="mt-3 text-slate-500">Διαχείριση εγγραφών και μαθημάτων.</p></Shell>}

@@ -1,0 +1,1 @@
+import {Shell} from "@/components/shell";export default function P(){return <Shell><h1 className="text-3xl font-bold">Ανακοινώσεις</h1><p className="mt-3 text-slate-500">Δεν υπάρχουν νέες ανακοινώσεις.</p></Shell>}
