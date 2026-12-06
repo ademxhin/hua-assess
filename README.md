@@ -9,7 +9,7 @@
 - Production frontend: <https://hua-assess.vercel.app>
 - Vercel project: `ademxhin-projects/hua-assess`
 
-Το frontend αναπτύσσεται αυτόματα στο Vercel από το `main` branch. Για πλήρη λειτουργία authentication και αξιολογήσεων απαιτείται επίσης deployment του FastAPI/PostgreSQL backend και ρύθμιση του `NEXT_PUBLIC_API_URL`.
+Το frontend αναπτύσσεται αυτόματα στο Vercel από το `main` branch. Η δοκιμαστική έκδοση ανοίγει από την αρχική σελίδα. Η κοινόχρηστη τάξη χρησιμοποιεί Google login και PostgreSQL. [Οδηγός ενεργοποίησης και χρήσης της τάξης](docs/CLASSROOM.md).
 
 ## Εκκίνηση
 
