@@ -1,8 +1,11 @@
 "use client";
 
 import {useEffect, useState, type FormEvent} from "react";
+import Link from "next/link";
 import type {Assessment, AssessmentInput, GradeRow, Question, QuestionInput, Review} from "@/lib/classroom-model";
 import {button, classroomApi, Feedback, field, panel, secondary, useCopy} from "./ui";
+import {QuestionPicker} from "./question-picker";
+import {QuestionSourceLink} from "./source-link";
 
 type Enrollment = {email: string; active: boolean; joined: boolean};
 type Data = {questions: Question[]; assessments: Assessment[]; grades: GradeRow[]; roster: Enrollment[]};
@@ -85,7 +88,7 @@ export function Instructor() {
       {!data && !error && <p role="status">{t("Φόρτωση…", "Loading…")}</p>}
       <fieldset disabled={busy} className="min-w-0">
         {data && section === "questions" && <QuestionBank questions={data.questions} save={save} />}
-        {data && section === "assessments" && <Assessments data={data} save={save} openBank={() => setSection("questions")} />}
+        {data && section === "assessments" && <Assessments data={data} save={save} />}
         {data && section === "roster" && <Roster rows={data.roster} save={save} />}
         {data && section === "grades" && <Gradebook rows={data.grades} save={save} />}
       </fieldset>
@@ -106,6 +109,9 @@ function QuestionBank({questions, save}: {questions: Question[]; save: Save}) {
       save={save} cancel={() => setSelected("new")} />
     <section className={panel}>
       <h2 className="text-lg font-bold">{t("Αποθηκευμένες ερωτήσεις", "Saved questions")}</h2>
+      <Link href="/wireshark-labs" className="mt-2 inline-block text-sm font-semibold text-hua underline dark:text-blue-300">
+        {t("Επίσημη βιβλιοθήκη Wireshark", "Official Wireshark lab library")}
+      </Link>
       <label className="mt-4 block text-sm">{t("Αναζήτηση", "Search")}<input className={field}
         value={query} onChange={event => setQuery(event.target.value)} /></label>
       <div className="mt-4 divide-y">
@@ -175,9 +181,10 @@ function QuestionForm({question, save, cancel}: {question?: Question; save: Save
   </form>;
 }
 
-function Assessments({data, save, openBank}: {data: Data; save: Save; openBank: () => void}) {
+function Assessments({data, save}: {data: Data; save: Save}) {
   const t = useCopy();
   const [draft, setDraft] = useState<Assessment>();
+  const [revision, setRevision] = useState(0);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -189,6 +196,7 @@ function Assessments({data, save, openBank}: {data: Data; save: Save; openBank: 
     if (await save(draft ? `assessments/${draft.id}` : "assessments", input)) {
       form.reset();
       setDraft(undefined);
+      setRevision(value => value + 1);
     }
   }
   return <div className="grid gap-5 lg:grid-cols-2">
@@ -205,20 +213,9 @@ function Assessments({data, save, openBank}: {data: Data; save: Save; openBank: 
       </div>
       <label className="flex items-center gap-2 text-sm"><input name="shuffle" type="checkbox" defaultChecked={draft?.shuffle ?? true} />
         {t("Τυχαία σειρά ερωτήσεων", "Shuffle question order")}</label>
-      <fieldset className="rounded-lg border p-3">
-        <legend className="px-1 text-sm font-medium">{t("Επιλέξτε ερωτήσεις", "Select questions")}</legend>
-        {!data.questions.length && <button type="button" onClick={openBank} className="text-hua underline">
-          {t("Δημιουργία πρώτης ερώτησης", "Create the first question")}</button>}
-        <div className="max-h-60 space-y-2 overflow-auto">
-          {data.questions.map(question => <label key={question.id} className="flex items-start gap-2 text-sm">
-            <input name="question" type="checkbox" value={question.id} className="mt-1"
-              defaultChecked={draft?.questionIds?.includes(question.id)} />
-            {t(question.promptEl, question.promptEn || question.promptEl)}
-          </label>)}
-        </div>
-      </fieldset>
+      <QuestionPicker key={revision} custom={data.questions} initial={draft?.questionIds} />
       <div className="flex flex-wrap gap-2">
-        <button className={button} disabled={!data.questions.length}>{t("Αποθήκευση προχείρου", "Save draft")}</button>
+        <button className={button}>{t("Αποθήκευση προχείρου", "Save draft")}</button>
         {draft && <button type="button" className={secondary} onClick={() => setDraft(undefined)}>{t("Ακύρωση", "Cancel")}</button>}
       </div>
     </form>
@@ -320,6 +317,7 @@ function Gradebook({rows, save}: {rows: GradeRow[]; save: Save}) {
       <h3 className="font-bold">{review.name} · {review.title}</h3>
       {review.manual.map(question => <div className="rounded-lg border p-4" key={question.id}>
         <p className="font-medium">{t(question.promptEl, question.promptEn || question.promptEl)}</p>
+        {question.source && <QuestionSourceLink source={question.source} />}
         <p className="my-3 whitespace-pre-wrap break-words text-slate-600 dark:text-slate-300">{question.answer || t("Κενή απάντηση", "Blank answer")}</p>
         <label className="block max-w-36 text-sm">{t("Μονάδες", "Points")} / {question.points}
           <input name={question.id} className={field} type="number" min={0} max={question.points}

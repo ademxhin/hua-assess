@@ -59,6 +59,9 @@ export function Login({googleEnabled, googleError}: {googleEnabled: boolean; goo
           <Link href="/classroom" className="mt-4 inline-block rounded-lg border px-4 py-2.5 text-sm font-semibold text-hua">
             {googleEnabled ? (el ? "Σύνδεση με Google" : "Sign in with Google") : (el ? "Κατάσταση κοινόχρηστης τάξης" : "Classroom status")}
           </Link>
+          <Link href="/wireshark-labs" className="mt-4 block text-sm font-semibold text-hua underline dark:text-blue-300">
+            {el ? "Βιβλιοθήκη ερωτήσεων Wireshark" : "Wireshark question library"}
+          </Link>
         </section>
         <form onSubmit={submit} className="rounded-2xl border bg-white p-6 shadow-sm dark:bg-slate-900">
           <h2 className="text-xl font-bold">{el ? "Δοκιμαστική έκδοση" : "Demo workspace"}</h2>

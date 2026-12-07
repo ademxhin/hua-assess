@@ -37,7 +37,8 @@ export const reviewsSchema = z.record(idSchema, z.number().int().min(0).max(100)
   .refine(scores => Object.keys(scores).length <= 40);
 
 export type QuestionInput = z.infer<typeof questionSchema>;
-export type Question = QuestionInput & {id: string};
+export type QuestionSource = {href: string; version: string};
+export type Question = QuestionInput & {id: string; source?: QuestionSource};
 export type AssessmentInput = z.infer<typeof assessmentSchema>;
 export type Assessment = Omit<AssessmentInput, "questionIds"> & {
   id: string;
@@ -54,7 +55,7 @@ export type StudentAttempt = AttemptSummary & {
 };
 export type GradeRow = AttemptSummary & {email: string; name: string};
 export type Review = GradeRow & {
-  manual: {id: string; promptEl: string; promptEn: string; answer: string; points: number; awarded: number | null}[];
+  manual: {id: string; promptEl: string; promptEn: string; answer: string; points: number; awarded: number | null; source?: QuestionSource}[];
 };
 
 const normalize = (value: string) => value.normalize("NFKC").trim().toLowerCase();

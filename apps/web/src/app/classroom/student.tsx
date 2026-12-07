@@ -3,6 +3,7 @@
 import {useEffect, useState} from "react";
 import type {Assessment, AttemptSummary, StudentAttempt} from "@/lib/classroom-model";
 import {button, classroomApi, Feedback, field, panel, secondary, useCopy} from "./ui";
+import {QuestionSourceLink} from "./source-link";
 
 async function load() {
   const [assessments, attempts] = await Promise.all([
@@ -138,6 +139,7 @@ function Attempt({attempt, back}: {attempt: StudentAttempt; back: () => void}) {
         <h2 id={`prompt-${question.id}`} className="mt-2 whitespace-pre-wrap break-words text-lg font-semibold">
           {t(question.promptEl, question.promptEn || question.promptEl)}
         </h2>
+        {question.source && <QuestionSourceLink source={question.source} />}
         <div className="mt-4">
           {question.kind === "choice" ? <div role="radiogroup" aria-labelledby={`prompt-${question.id}`} className="space-y-2">
             {question.options.map((option, i) => <label key={option} className="flex items-center gap-3 rounded-lg border p-3">

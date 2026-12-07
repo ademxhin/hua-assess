@@ -1,6 +1,7 @@
 import {randomInt, randomUUID} from "node:crypto";
 import type {PoolClient} from "pg";
 import {database} from "./classroom-db";
+import {wiresharkLabs} from "./wireshark-library";
 import {
   calculateGrade, type Assessment, type AssessmentInput, type AttemptSummary,
   type Identity, type Question, type QuestionInput,
@@ -79,13 +80,22 @@ export async function archiveQuestion(id: string) {
 
 export async function saveAssessment(config: AssessmentInput, id?: string) {
   const db = database();
+  const official = new Map(wiresharkLabs.flatMap(lab => lab.questions.map((question): [string, Question] => [
+    question.id, {
+      id: question.id, chapter: lab.title, kind: "manual", points: 10, options: [], correct: "",
+      promptEl: `${lab.titleEl} · Ερώτηση ${question.number}`,
+      promptEn: `${lab.title} · Question ${question.number}`,
+      source: {href: question.href, version: lab.version},
+    },
+  ])));
+  const customIds = config.questionIds.filter(questionId => !official.has(questionId));
   const {rows} = await db.query<{id: string; content: QuestionInput}>(
     "SELECT id, content FROM hua_classroom.questions WHERE NOT archived AND id = ANY($1::uuid[])",
-    [config.questionIds],
+    [customIds],
   );
-  if (rows.length !== config.questionIds.length) throw new ClassroomError("question_missing", 409);
-  const byId = new Map(rows.map(({id, content}) => [id, {...content, id}]));
-  const questions = JSON.stringify(config.questionIds.map(questionId => byId.get(questionId)));
+  if (rows.length !== customIds.length) throw new ClassroomError("question_missing", 409);
+  for (const {id, content} of rows) official.set(id, {...content, id});
+  const questions = JSON.stringify(config.questionIds.map(questionId => official.get(questionId)));
   if (!id) {
     await db.query("INSERT INTO hua_classroom.assessments (id, config, questions) VALUES ($1, $2, $3)",
       [randomUUID(), JSON.stringify(config), questions]);
@@ -217,8 +227,8 @@ export async function reviewAttempt(id: string, marks?: Record<string, number>) 
     if (!result.rowCount) throw new ClassroomError("already_graded", 409);
   }
   return {...summary(row), email: row.email, name: row.name,
-    manual: manual.map(({id, promptEl, promptEn, points}) => ({
-      id, promptEl, promptEn, points, answer: row.answers[id] ?? "", awarded: row.review[id] ?? null,
+    manual: manual.map(({id, promptEl, promptEn, points, source}) => ({
+      id, promptEl, promptEn, points, source, answer: row.answers[id] ?? "", awarded: row.review[id] ?? null,
     }))};
 }
 
