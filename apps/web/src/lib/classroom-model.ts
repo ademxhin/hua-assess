@@ -1,4 +1,5 @@
 import {z} from "zod";
+import {maxAssessmentQuestions} from "./wireshark-library";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 export const emailSchema = z.email().max(254).transform(value => value.toLowerCase());
@@ -29,7 +30,7 @@ export const assessmentSchema = z.object({
   minutes: z.number().int().min(1).max(180),
   limit: z.number().int().min(1).max(10),
   shuffle: z.boolean(),
-  questionIds: z.array(idSchema).min(1).max(40).refine(ids => new Set(ids).size === ids.length),
+  questionIds: z.array(idSchema).min(1).max(maxAssessmentQuestions).refine(ids => new Set(ids).size === ids.length),
 });
 export const answersSchema = z.record(idSchema, z.string().max(4000))
   .refine(answers => Object.keys(answers).length <= 40);

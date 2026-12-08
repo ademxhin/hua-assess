@@ -4,7 +4,7 @@ import {useEffect, useState, type FormEvent} from "react";
 import Link from "next/link";
 import type {Assessment, AssessmentInput, GradeRow, Question, QuestionInput, Review} from "@/lib/classroom-model";
 import {button, classroomApi, Feedback, field, panel, secondary, useCopy} from "./ui";
-import {QuestionPicker} from "./question-picker";
+import {QuestionPicker} from "@/components/wireshark-question-picker";
 import {QuestionSourceLink} from "./source-link";
 
 type Enrollment = {email: string; active: boolean; joined: boolean};
@@ -87,7 +87,10 @@ export function Instructor() {
       <Feedback error={error} saved={saved} />
       {!data && !error && <p role="status">{t("Φόρτωση…", "Loading…")}</p>}
       <fieldset disabled={busy} className="min-w-0">
-        {data && section === "questions" && <QuestionBank questions={data.questions} save={save} />}
+        {data && section === "questions" && <div className="space-y-5">
+          <div className={panel}><QuestionPicker browsingOnly /></div>
+          <QuestionBank questions={data.questions} save={save} />
+        </div>}
         {data && section === "assessments" && <Assessments data={data} save={save} />}
         {data && section === "roster" && <Roster rows={data.roster} save={save} />}
         {data && section === "grades" && <Gradebook rows={data.grades} save={save} />}

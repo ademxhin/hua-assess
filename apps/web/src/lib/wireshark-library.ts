@@ -1,6 +1,7 @@
 export const wiresharkSource = "https://gaia.cs.umass.edu/kurose_ross/wireshark.php";
 export const traceArchive = "https://www-net.cs.umass.edu/wireshark-labs/wireshark-traces-9e.zip";
 export const wiresharkCredit = "© 2005–2025 J. F. Kurose and K. W. Ross. All rights reserved.";
+export const maxAssessmentQuestions = 40;
 const pdfBase = "https://www-net.cs.umass.edu/wireshark-labs/Wireshark_";
 
 // Each pair gives a PDF page and the number of consecutively numbered questions
